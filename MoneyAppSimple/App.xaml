@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MoneyAppSimple.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Strings/Strings.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            
+            <Color x:Key="BackgroundColor">#F8FAFF</Color>
+            <Color x:Key="CardBackground">#FFFFFF</Color>
+            <Color x:Key="PrimaryText">#1F2937</Color>
+            <Color x:Key="SecondaryText">#6B7280</Color>
+            <Color x:Key="BorderColor">#E5E7EB</Color>
+            <Color x:Key="PrimaryColor">#667EEA</Color>
+            <Color x:Key="HeaderBackground">#667EEA</Color>
+            <Color x:Key="HeaderText">#FFFFFF</Color>
+            <Color x:Key="SuccessColor">#10B981</Color>
+            <Color x:Key="DangerColor">#EF4444</Color>
+            <Color x:Key="WarningColor">#F59E0B</Color>
+            <Color x:Key="InfoColor">#3B82F6</Color>
+
+           
+            <Color x:Key="FoodColor">#FF9800</Color>
+            <Color x:Key="TransportColor">#2196F3</Color>
+            <Color x:Key="EntertainmentColor">#9C27B0</Color>
+            <Color x:Key="UtilitiesColor">#795548</Color>
+            <Color x:Key="HealthColor">#F44336</Color>
+            <Color x:Key="ShoppingColor">#FFC107</Color>
+            <Color x:Key="SalaryColor">#4CAF50</Color>
+            <Color x:Key="InvestmentColor">#009688</Color>
+            <Color x:Key="OtherColor">#607D8B</Color>
+            <Color x:Key="BackgroundGray">#F5F5F5</Color>
+            <!-- Adaugat pentru MainPage.xaml -->
+
+            <!-- Stiluri -->
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{DynamicResource PrimaryText}" />
+                <Setter Property="FontFamily" Value="OpenSansRegular" />
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="TextColor" Value="{DynamicResource PrimaryText}" />
+                <Setter Property="BackgroundColor" Value="{DynamicResource CardBackground}" />
+                <Setter Property="PlaceholderColor" Value="{DynamicResource SecondaryText}" />
+            </Style>
+
+            <Style TargetType="Frame">
+                <Setter Property="BackgroundColor" Value="{DynamicResource CardBackground}" />
+                <Setter Property="BorderColor" Value="{DynamicResource BorderColor}" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

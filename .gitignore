@@ -1,0 +1,20 @@
+# Visual Studio / VS Code
+.vs/
+.vscode/
+
+# Build outputs
+**/bin/
+**/obj/
+
+# .NET MAUI local outputs
+.maui/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,359 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MoneyAppSimple.SettingsPage"
+             Title="Setări">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="20">
+
+            <!-- Profile Section -->
+            <Frame CornerRadius="25" Padding="25" HasShadow="True">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="👤 Profil" 
+                           FontSize="22" 
+                           FontAttributes="Bold"/>
+
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+                        <Frame BackgroundColor="#667EEA" 
+                               CornerRadius="20"
+                               Padding="20"
+                               WidthRequest="70"
+                               HeightRequest="70">
+                            <Label x:Name="UserInitialsLabel"
+                                   Text="A" 
+                                   FontSize="24"
+                                   TextColor="White"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center"/>
+                        </Frame>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="8">
+                            <Label x:Name="UserNameLabel"
+                                   Text="Alexandru" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold"/>
+
+                            <!-- LABEL PENTRU EMAIL ADAUGAT -->
+                            <Label x:Name="UserEmailLabel"
+                                   Text="alexandru@example.com" 
+                                   FontSize="14" 
+                                   TextColor="Gray"/>
+
+						<Label x:Name="UserAgeLabel"
+						       Text="Vârsta: -"
+						       FontSize="14"
+						       TextColor="Gray"/>
+
+                            <Button Text="✏️ Editează profilul" 
+                                    BackgroundColor="Transparent"
+                                    TextColor="#667EEA"
+                                    BorderColor="#667EEA"
+                                    BorderWidth="1"
+                                    CornerRadius="10"
+                                    HeightRequest="40"
+                                    FontSize="14"
+                                    Margin="0,10,0,0"
+                                    Clicked="OnEditProfileClicked"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+			<!-- Laborator (Partea D/E/F) -->
+			<Frame CornerRadius="25" Padding="25" HasShadow="True">
+				<VerticalStackLayout Spacing="15">
+					<Label Text="Laborator"
+					       FontSize="22"
+					       FontAttributes="Bold" />
+
+					<Frame BorderColor="LightGray" CornerRadius="12" Padding="15">
+						<VerticalStackLayout Spacing="8">
+							<Label Text="Mesaj" FontAttributes="Bold" FontSize="16" />
+							<Entry x:Name="LabMessageEntry" Placeholder="Scrie mesajul aici" />
+						</VerticalStackLayout>
+					</Frame>
+
+					<Frame BorderColor="LightGray" CornerRadius="12" Padding="15">
+						<VerticalStackLayout Spacing="8">
+							<Label Text="Vârsta" FontAttributes="Bold" FontSize="16" />
+							<Entry x:Name="LabAgeEntry" Placeholder="Ex: 20" Keyboard="Numeric" />
+							<Label Text="(aceeași vârstă ca în profil)" FontSize="12" TextColor="Gray" />
+						</VerticalStackLayout>
+					</Frame>
+
+					<Frame BorderColor="LightGray" CornerRadius="12" Padding="15">
+						<VerticalStackLayout Spacing="8">
+							<Label Text="Prioritate" FontAttributes="Bold" FontSize="16" />
+							<Picker x:Name="LabPriorityPicker" Title="Selectează prioritatea" />
+						</VerticalStackLayout>
+					</Frame>
+
+					<Button Text="Trimite către pagina laborator"
+							Clicked="OnSendToSecondActivityClicked"
+							BackgroundColor="#667EEA"
+							TextColor="White"
+							CornerRadius="12"
+							HeightRequest="50" />
+
+					<BoxView HeightRequest="1" Color="LightGray" Margin="0,10" />
+
+					<Label Text="Intenții implicite" FontAttributes="Bold" FontSize="16" />
+					<Button Text="Deschide website (ceiti.md)" Clicked="OnLabOpenWebsiteClicked" />
+					<Button Text="Deschide hărți (CEITI)" Clicked="OnLabOpenMapsClicked" />
+					<Button Text="Partajează text" Clicked="OnLabShareClicked" />
+				</VerticalStackLayout>
+			</Frame>
+
+            <!-- App Settings -->
+            <Frame CornerRadius="25" Padding="25" HasShadow="True">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="⚙️ Setări aplicație" 
+                           FontSize="22" 
+                           FontAttributes="Bold"/>
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <!-- Language -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Label x:Name="LanguageFlagLabel"
+                                   Text="🇷🇴" 
+                                   FontSize="20"
+                                   VerticalOptions="Center"/>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                <Label Text="Limbă" FontSize="16"/>
+                                <Label x:Name="LanguageNameLabel"
+                                       Text="Română" 
+                                       FontSize="13" 
+                                       TextColor="Gray"/>
+                            </VerticalStackLayout>
+
+                            <Button x:Name="ChangeLanguageButton"
+                                    Grid.Column="2"
+                                    Text="🌍"
+                                    FontSize="18"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#667EEA"
+                                    WidthRequest="50"
+                                    HeightRequest="40"
+                                    CornerRadius="20"
+                                    VerticalOptions="Center"
+                                    Clicked="OnChangeLanguageClicked"/>
+                        </Grid>
+
+                        <!-- Currency -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Label x:Name="CurrencyFlagLabel"
+                                   Text="🇲🇩" 
+                                   FontSize="20"
+                                   VerticalOptions="Center"/>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                <Label Text="Monedă" FontSize="16"/>
+                                <Label x:Name="CurrencyNameLabel"
+                                       Text="MDL (Leu)" 
+                                       FontSize="13" 
+                                       TextColor="Gray"/>
+                            </VerticalStackLayout>
+
+                            <Button x:Name="ChangeCurrencyButton"
+                                    Grid.Column="2"
+                                    Text="💱"
+                                    FontSize="18"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#667EEA"
+                                    WidthRequest="50"
+                                    HeightRequest="40"
+                                    CornerRadius="20"
+                                    VerticalOptions="Center"
+                                    Clicked="OnChangeCurrencyClicked"/>
+                        </Grid>
+
+                        <!-- Theme -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Label x:Name="ThemeIconLabel"
+                                   Text="🌓" 
+                                   FontSize="18"
+                                   VerticalOptions="Center"/>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                <Label Text="Temă" FontSize="16"/>
+                                <Label x:Name="ThemeStatusLabel"
+                                       Text="Temă curentă: Lumină" 
+                                       FontSize="13" 
+                                       TextColor="Gray"/>
+                            </VerticalStackLayout>
+
+                            <Button x:Name="ThemeToggleButton"
+                                    Grid.Column="2"
+                                    Text="🌓"
+                                    FontSize="18"
+                                    BackgroundColor="Transparent"
+                                    TextColor="#667EEA"
+                                    WidthRequest="60"
+                                    HeightRequest="40"
+                                    CornerRadius="20"
+                                    VerticalOptions="Center"
+                                    Clicked="OnToggleThemeClicked"/>
+                        </Grid>
+
+                        <!-- Auto Translation -->
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                            <Label Text="🤖" 
+                                   FontSize="18"
+                                   VerticalOptions="Center"/>
+
+                            <VerticalStackLayout Grid.Column="1" Spacing="3">
+                                <Label Text="Traducere automată" FontSize="16"/>
+                                <Label x:Name="AutoTranslationStatusLabel"
+                                       Text="Activată" 
+                                       FontSize="13" 
+                                       TextColor="Gray"/>
+                            </VerticalStackLayout>
+
+                            <Switch x:Name="AutoTranslationSwitch"
+                                    Grid.Column="2"
+                                    IsToggled="True"
+                                    HorizontalOptions="End"
+                                    VerticalOptions="Center"
+                                    OnColor="#667EEA"/>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Data Management -->
+            <Frame CornerRadius="25" Padding="25" HasShadow="True">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="🗃️ Gestionare date" 
+                           FontSize="22" 
+                           FontAttributes="Bold"/>
+
+                    <VerticalStackLayout Spacing="10">
+
+                        <Button Text="📂 Backup date" 
+                                BackgroundColor="Transparent"
+                                TextColor="Black"
+                                BorderColor="LightGray"
+                                BorderWidth="1"
+                                CornerRadius="12"
+                                HeightRequest="50"
+                                FontSize="16"
+                                HorizontalOptions="Fill"
+                                Clicked="OnBackupDataClicked"/>
+
+                        <Button Text="📤 Exportă date (CSV)" 
+                                BackgroundColor="Transparent"
+                                TextColor="Black"
+                                BorderColor="LightGray"
+                                BorderWidth="1"
+                                CornerRadius="12"
+                                HeightRequest="50"
+                                FontSize="16"
+                                HorizontalOptions="Fill"
+                                Clicked="OnExportDataClicked"/>
+
+                        <Button Text="📥 Importă date" 
+                                BackgroundColor="Transparent"
+                                TextColor="Black"
+                                BorderColor="LightGray"
+                                BorderWidth="1"
+                                CornerRadius="12"
+                                HeightRequest="50"
+                                FontSize="16"
+                                HorizontalOptions="Fill"
+                                Clicked="OnImportDataClicked"/>
+
+                        <Button Text="🗑️ Șterge toate datele" 
+                                BackgroundColor="#FFEBEE"
+                                TextColor="#DC2626"
+                                BorderColor="#FECACA"
+                                BorderWidth="1"
+                                CornerRadius="12"
+                                HeightRequest="50"
+                                FontSize="16"
+                                HorizontalOptions="Fill"
+                                Clicked="OnClearAllDataClicked"/>
+
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- App Info & Support -->
+            <Frame CornerRadius="25" Padding="25" HasShadow="True">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="ℹ️ Informații și Suport" 
+                           FontSize="22" 
+                           FontAttributes="Bold"/>
+
+                    <VerticalStackLayout Spacing="15">
+
+                        <Button Text="📧 Contactează suportul" 
+                                BackgroundColor="Transparent"
+                                TextColor="#667EEA"
+                                BorderColor="#667EEA"
+                                BorderWidth="1"
+                                CornerRadius="12"
+                                HeightRequest="45"
+                                FontSize="15"
+                                Clicked="OnContactSupportClicked"/>
+
+                        <Button Text="⭐ Evaluează aplicația" 
+                                BackgroundColor="Transparent"
+                                TextColor="#667EEA"
+                                BorderColor="#667EEA"
+                                BorderWidth="1"
+                                CornerRadius="12"
+                                HeightRequest="45"
+                                FontSize="15"
+                                Clicked="OnRateAppClicked"/>
+
+                        <Button Text="🔒 Politica de confidențialitate" 
+                                BackgroundColor="Transparent"
+                                TextColor="Gray"
+                                CornerRadius="12"
+                                HeightRequest="40"
+                                FontSize="14"
+                                Clicked="OnPrivacyPolicyClicked"/>
+
+                        <Button Text="📝 Termeni și condiții" 
+                                BackgroundColor="Transparent"
+                                TextColor="Gray"
+                                CornerRadius="12"
+                                HeightRequest="40"
+                                FontSize="14"
+                                Clicked="OnTermsClicked"/>
+
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Logout -->
+            <Frame CornerRadius="25" Padding="25" HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Button Text="🚪 Deconectare" 
+                            BackgroundColor="#FEF2F2"
+                            TextColor="#DC2626"
+                            BorderColor="#FECACA"
+                            BorderWidth="1"
+                            CornerRadius="12"
+                            HeightRequest="55"
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            HorizontalOptions="Fill"
+                            Clicked="OnLogoutClicked"/>
+
+                    <Label Text="Copyright 2026 Alina Money Manager" 
+                           FontSize="12" 
+                           TextColor="Gray"
+                           HorizontalOptions="Center"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

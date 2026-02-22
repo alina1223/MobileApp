@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MoneyAppSimple.GoalDeadlinePickerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Data ?int?">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="Alege data p?n? c?nd vrei s? atingi obiectivul" />
+
+        <DatePicker x:Name="DeadlinePicker" />
+
+        <HorizontalStackLayout HorizontalOptions="End" Spacing="12">
+            <Button Text="Anuleaz?" Clicked="OnCancelClicked" />
+            <Button Text="OK" Clicked="OnOkClicked" />
+        </HorizontalStackLayout>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Set these early (before Microsoft.Common.props) to avoid MSB3539 and to keep Android tooling happy
+         when the project path contains non-ASCII/special characters. -->
+    <BaseIntermediateOutputPath Condition=" '$(TargetFramework)' != '' AND $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' ">$(UserProfile)\.maui\obj\MoneyAppSimple\</BaseIntermediateOutputPath>
+    <BaseOutputPath Condition=" '$(TargetFramework)' != '' AND $([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'android' ">$(UserProfile)\.maui\bin\MoneyAppSimple\</BaseOutputPath>
+  </PropertyGroup>
+</Project>

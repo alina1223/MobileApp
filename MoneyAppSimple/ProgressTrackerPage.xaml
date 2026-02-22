@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="MoneyAppSimple.ProgressTrackerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="{StaticResource ProgressTracker_Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="{StaticResource ProgressTracker_Reset}" Clicked="OnResetClicked" />
+        <ToolbarItem Text="{StaticResource ProgressTracker_Settings}" Clicked="OnSettingsClicked" />
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="*, Auto">
+        <ScrollView Grid.Row="0">
+            <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Label
+                Text="{StaticResource ProgressTracker_Title}"
+                FontSize="24"
+                HorizontalOptions="Center" />
+
+            <Slider
+                x:Name="ProgressSlider"
+                Minimum="0"
+                Maximum="100"
+                ValueChanged="OnSliderValueChanged" />
+
+            <!-- Determinate progress -->
+            <ProgressBar
+                x:Name="DeterminateProgress"
+                Progress="0"
+                HeightRequest="8" />
+
+            <!-- Indeterminate progress -->
+            <ActivityIndicator
+                x:Name="IndeterminateIndicator"
+                IsVisible="False"
+                IsRunning="False"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="ProgressText"
+                Text="0%"
+                FontSize="18"
+                HorizontalTextAlignment="Center" />
+
+            <Label
+                Text="{StaticResource ProgressTracker_Mode}"
+                Margin="0,12,0,0"
+                FontAttributes="Bold" />
+
+            <HorizontalStackLayout Spacing="16">
+                <RadioButton
+                    x:Name="IndeterminateRadio"
+                    Content="{StaticResource ProgressTracker_Mode_Indeterminate}"
+                    CheckedChanged="OnModeChanged" />
+
+                <RadioButton
+                    x:Name="DeterminateRadio"
+                    Content="{StaticResource ProgressTracker_Mode_Determinate}"
+                    IsChecked="True"
+                    CheckedChanged="OnModeChanged" />
+            </HorizontalStackLayout>
+
+            <Button
+                x:Name="PickDateButton"
+                Text="{StaticResource ProgressTracker_PickDate}"
+                Clicked="OnPickDateClicked"
+                Margin="0,8,0,0" />
+
+            <DatePicker
+                x:Name="DatePicker"
+                IsVisible="False"
+                DateSelected="OnDateSelected" />
+
+            <Label x:Name="DateText" Text="Data: azi" />
+
+            <Label
+                x:Name="DaysRemainingText"
+                Text=""
+                IsVisible="False" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+       
+        <ContentView
+            x:Name="FragmentContainer"
+            Grid.Row="1"
+            Padding="16"
+            HeightRequest="200"
+            IsVisible="False" />
+    </Grid>
+
+</ContentPage>

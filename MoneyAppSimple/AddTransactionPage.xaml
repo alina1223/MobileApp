@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MoneyAppSimple.AddTransactionPage"
+             Title="Adaugă Tranzacție"
+             BackgroundColor="{DynamicResource BackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="25" BackgroundColor="{DynamicResource BackgroundColor}">
+
+            <!-- Header -->
+            <Frame BackgroundColor="{DynamicResource PrimaryColor}" 
+                   CornerRadius="20"
+                   Padding="25"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Label x:Name="PageTitle" 
+                           Text="Adaugă Venit" 
+                           TextColor="{DynamicResource HeaderText}" 
+                           FontSize="24" 
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Completează detaliile tranzacției" 
+                           TextColor="{DynamicResource HeaderText}" 
+                           FontSize="14"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Form -->
+            <Frame BackgroundColor="{DynamicResource CardBackground}" 
+                   CornerRadius="20"
+                   Padding="25"
+                   HasShadow="True"
+                   BorderColor="{DynamicResource BorderColor}">
+
+                <VerticalStackLayout Spacing="25">
+
+                    <!-- Description -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Descriere" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryText}"/>
+                        <Entry x:Name="DescriptionEntry" 
+                               Placeholder="Ex: Salariu Decembrie"
+                               FontSize="16"
+                               TextColor="{DynamicResource PrimaryText}"
+                               BackgroundColor="{DynamicResource CardBackground}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Amount -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Sumă (MDL)" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryText}"/>
+                        <Entry x:Name="AmountEntry" 
+                               Placeholder="0.00"
+                               FontSize="16"
+                               Keyboard="Numeric"
+                               TextColor="{DynamicResource PrimaryText}"
+                               BackgroundColor="{DynamicResource CardBackground}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Category -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Categorie" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryText}"/>
+                        <Picker x:Name="CategoryPicker" 
+                                Title="Selectează categoria"
+                                FontSize="16"
+                                TextColor="{DynamicResource PrimaryText}"
+                                BackgroundColor="{DynamicResource CardBackground}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Date -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Dată" 
+                               FontSize="16" 
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryText}"/>
+                        <DatePicker x:Name="DatePicker" 
+                                    FontSize="16"
+                                    TextColor="{DynamicResource PrimaryText}"/>
+                    </VerticalStackLayout>
+
+                    <!-- Save Button -->
+                    <Button Text="💾 Salvează Tranzacția" 
+                            BackgroundColor="{DynamicResource SuccessColor}"
+                            TextColor="White"
+                            CornerRadius="15"
+                            HeightRequest="55"
+                            FontSize="17"
+                            FontAttributes="Bold"
+                            Margin="0,10,0,0"
+                            Clicked="OnSaveTransaction"/>
+
+                    <!-- Cancel Button -->
+                    <Button Text="Anulează" 
+                            BackgroundColor="Transparent"
+                            TextColor="{DynamicResource SecondaryText}"
+                            HeightRequest="50"
+                            FontSize="16"
+                            Clicked="OnCancel"/>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

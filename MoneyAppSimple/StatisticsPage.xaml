@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MoneyAppSimple.StatisticsPage"
+             Title="Statistici"
+             BackgroundColor="{DynamicResource BackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="20" BackgroundColor="{DynamicResource BackgroundColor}">
+
+            <!-- Summary Stats -->
+            <Frame CornerRadius="25" 
+                   Padding="25" 
+                   HasShadow="True"
+                   BackgroundColor="{DynamicResource CardBackground}">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="📊 Rezumat financiar" 
+                           FontSize="22" 
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource PrimaryText}"/>
+
+                    <Grid RowDefinitions="*,*" 
+                          ColumnDefinitions="*,*" 
+                          RowSpacing="20" 
+                          ColumnSpacing="20">
+
+                        <!-- Total Income -->
+                        <Frame Grid.Row="0" Grid.Column="0" 
+                               Padding="20" 
+                               BackgroundColor="#E8F5E9" 
+                               CornerRadius="15">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="💰" 
+                                       FontSize="20"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Venit total" 
+                                       FontSize="14" 
+                                       TextColor="{DynamicResource SecondaryText}"/>
+                                <Label x:Name="TotalIncomeLabel" 
+                                       Text="0,00 MDL" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold"
+                                       TextColor="{DynamicResource SuccessColor}"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- Total Expenses -->
+                        <Frame Grid.Row="0" Grid.Column="1" 
+                               Padding="20" 
+                               BackgroundColor="#FFEBEE" 
+                               CornerRadius="15">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="📉" 
+                                       FontSize="20"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Cheltuieli totale" 
+                                       FontSize="14" 
+                                       TextColor="{DynamicResource SecondaryText}"/>
+                                <Label x:Name="TotalExpensesLabel" 
+                                       Text="0,00 MDL" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold"
+                                       TextColor="{DynamicResource DangerColor}"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- Current Balance -->
+                        <Frame Grid.Row="1" Grid.Column="0" 
+                               Padding="20" 
+                               BackgroundColor="#E3F2FD" 
+                               CornerRadius="15">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="💳" 
+                                       FontSize="20"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Sold curent" 
+                                       FontSize="14" 
+                                       TextColor="{DynamicResource SecondaryText}"/>
+                                <Label x:Name="CurrentBalanceLabel" 
+                                       Text="0,00 MDL" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold"
+                                       TextColor="#2196F3"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                        <!-- Total Transactions -->
+                        <Frame Grid.Row="1" Grid.Column="1" 
+                               Padding="20" 
+                               BackgroundColor="#F3E5F5" 
+                               CornerRadius="15">
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="📋" 
+                                       FontSize="20"
+                                       HorizontalOptions="Center"/>
+                                <Label Text="Tranzacții totale" 
+                                       FontSize="14" 
+                                       TextColor="{DynamicResource SecondaryText}"/>
+                                <Label x:Name="TotalTransactionsLabel" 
+                                       Text="0" 
+                                       FontSize="20" 
+                                       FontAttributes="Bold"
+                                       TextColor="#9C27B0"/>
+                            </VerticalStackLayout>
+                        </Frame>
+
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Expense Distribution -->
+            <Frame CornerRadius="25" 
+                   Padding="25" 
+                   HasShadow="True"
+                   BackgroundColor="{DynamicResource CardBackground}">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="🧾 Distribuție cheltuieli" 
+                           FontSize="22" 
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource PrimaryText}"/>
+
+                    <VerticalStackLayout x:Name="ExpensesList" Spacing="15">
+                        <!-- Populated from code -->
+                    </VerticalStackLayout>
+
+                    <Label x:Name="NoExpensesLabel" 
+                           Text="Nu există cheltuieli încă" 
+                           FontSize="14" 
+                           TextColor="{DynamicResource SecondaryText}"
+                           HorizontalOptions="Center"
+                           IsVisible="True"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Income Distribution -->
+            <Frame CornerRadius="25" 
+                   Padding="25" 
+                   HasShadow="True"
+                   BackgroundColor="{DynamicResource CardBackground}">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="💰 Distribuție venituri" 
+                           FontSize="22" 
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource PrimaryText}"/>
+
+                    <VerticalStackLayout x:Name="IncomeList" Spacing="15">
+                        <!-- Populated from code -->
+                    </VerticalStackLayout>
+
+                    <Label x:Name="NoIncomeLabel" 
+                           Text="Nu există venituri încă" 
+                           FontSize="14" 
+                           TextColor="{DynamicResource SecondaryText}"
+                           HorizontalOptions="Center"
+                           IsVisible="True"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Refresh Button -->
+            <Button Text="🔄 Reîmprospătează statistici" 
+                    BackgroundColor="{DynamicResource PrimaryColor}"
+                    TextColor="White"
+                    CornerRadius="15"
+                    HeightRequest="55"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    Clicked="OnRefreshClicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

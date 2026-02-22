@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MoneyAppSimple.MainPage"
+             Title="Money Manager">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- HEADER SECTION - Background dinamic -->
+            <Frame BackgroundColor="{DynamicResource HeaderBackground}" 
+                   CornerRadius="0"
+                   Padding="0"
+                   HeightRequest="220"
+                   Margin="0"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="0" 
+                                     Padding="25,40,25,25">
+
+                    <!-- Welcome Section -->
+                    <Grid ColumnDefinitions="*, Auto" 
+                          VerticalOptions="Start"
+                          Margin="0,0,0,10">
+                        <VerticalStackLayout Grid.Column="0" Spacing="5">
+                            <Label x:Name="WelcomeLabel"
+                                   Text="Bună ziua, 👋" 
+                                   FontSize="14"
+                                   TextColor="{DynamicResource HeaderText}"/>
+                            <Label x:Name="UserNameLabel"
+                                   Text="Alexandru" 
+                                   TextColor="White" 
+                                   FontSize="22" 
+                                   FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+
+                        <Button Grid.Column="1" 
+                                Text="✏️"
+                                FontSize="14"
+                                BackgroundColor="#FFFFFF20" 
+                                TextColor="{DynamicResource HeaderText}"
+                                WidthRequest="36"
+                                HeightRequest="36"
+                                CornerRadius="18"
+                                VerticalOptions="Start"
+                                Clicked="OnEditNameClicked"/>
+                    </Grid>
+
+                    <!-- Balance Section - MAI SUS CA ÎN SCREENSHOT -->
+                    <VerticalStackLayout Spacing="5" 
+                                         VerticalOptions="Center"
+                                         HorizontalOptions="Center"
+                                         Margin="0,15,0,0">
+                        <!-- Textul "Balanța totală" - MAI SUS -->
+                        <Label x:Name="BalanceTitleLabel"
+                               Text="Balanța totală" 
+                               FontSize="16"
+                               TextColor="{DynamicResource HeaderText}"
+                               HorizontalOptions="Center"
+                               Opacity="0.9"/>
+
+                        <!-- Suma balanței - MAI MARE -->
+                        <Label x:Name="TotalBalanceLabel" 
+                               Text="8,425.50 MDL" 
+                               TextColor="White" 
+                               FontSize="44"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"/>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- STATISTICS CARDS -->
+            <Grid ColumnDefinitions="*, *" 
+                  RowDefinitions="*" 
+                  Padding="20,25,20,15"
+                  ColumnSpacing="15"
+                  RowSpacing="0">
+
+                <!-- Income Card -->
+                <Frame Grid.Column="0" 
+                       BackgroundColor="{DynamicResource CardBackground}"
+                       CornerRadius="20"
+                       Padding="20"
+                       HeightRequest="130"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="12">
+                        <HorizontalStackLayout Spacing="12">
+                            <Frame BackgroundColor="#E8F5E9" 
+                                   CornerRadius="12"
+                                   Padding="12"
+                                   WidthRequest="44"
+                                   HeightRequest="44">
+                                <Label Text="📈" 
+                                       FontSize="20"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                            <VerticalStackLayout Spacing="3">
+                                <Label x:Name="IncomeTitleLabel"
+                                       Text="Venituri" 
+                                       FontSize="13" 
+                                       TextColor="{DynamicResource SecondaryText}"/>
+                                <Label x:Name="IncomeLabel" 
+                                       Text="12,500 MDL" 
+                                       TextColor="#10B981" 
+                                       FontSize="22" 
+                                       FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                        <ProgressBar Progress="0.75" 
+                                     ProgressColor="#10B981"
+                                     HeightRequest="8"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Expense Card -->
+                <Frame Grid.Column="1" 
+                       BackgroundColor="{DynamicResource CardBackground}"
+                       CornerRadius="20"
+                       Padding="20"
+                       HeightRequest="130"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="12">
+                        <HorizontalStackLayout Spacing="12">
+                            <Frame BackgroundColor="#FFEBEE" 
+                                   CornerRadius="12"
+                                   Padding="12"
+                                   WidthRequest="44"
+                                   HeightRequest="44">
+                                <Label Text="📉" 
+                                       FontSize="20"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                            <VerticalStackLayout Spacing="3">
+                                <Label x:Name="ExpenseTitleLabel"
+                                       Text="Cheltuieli" 
+                                       FontSize="13" 
+                                       TextColor="{DynamicResource SecondaryText}"/>
+                                <Label x:Name="ExpenseLabel" 
+                                       Text="4,074.50 MDL" 
+                                       TextColor="#EF4444" 
+                                       FontSize="22" 
+                                       FontAttributes="Bold"/>
+                            </VerticalStackLayout>
+                        </HorizontalStackLayout>
+                        <ProgressBar Progress="0.25" 
+                                     ProgressColor="#EF4444"
+                                     HeightRequest="8"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+            </Grid>
+
+            <!-- QUICK ACTIONS -->
+            <Label x:Name="QuickActionsLabel"
+                   Text="Acțiuni rapide" 
+                   FontSize="18" 
+                   FontAttributes="Bold"
+                   Margin="25,0,25,15"
+                   TextColor="{DynamicResource PrimaryText}"/>
+
+            <Grid ColumnDefinitions="*, *, *" 
+                  ColumnSpacing="20"
+                  Margin="25,0,25,30">
+                <!-- Add Transaction -->
+                <VerticalStackLayout Grid.Column="0" Spacing="8">
+                    <Button x:Name="AddButton"
+                            Text="➕" 
+                            FontSize="24"
+                            BackgroundColor="{DynamicResource CardBackground}"
+                            TextColor="{DynamicResource PrimaryColor}"
+                            CornerRadius="20"
+                            WidthRequest="70"
+                            HeightRequest="70"
+                            Clicked="OnAddTransaction"
+                            Padding="0"/>
+                    <Label x:Name="AddLabel"
+                           Text="Adaugă" 
+                           FontSize="12" 
+                           HorizontalOptions="Center"
+                           TextColor="{DynamicResource SecondaryText}"/>
+                </VerticalStackLayout>
+
+                <!-- Transactions -->
+                <VerticalStackLayout Grid.Column="1" Spacing="8">
+                    <Button x:Name="TransactionsButton"
+                            Text="📋" 
+                            FontSize="24"
+                            BackgroundColor="{DynamicResource CardBackground}"
+                            TextColor="{DynamicResource PrimaryColor}"
+                            CornerRadius="20"
+                            WidthRequest="70"
+                            HeightRequest="70"
+                            Clicked="OnViewTransactions"
+                            Padding="0"/>
+                    <Label x:Name="TransactionsLabel"
+                           Text="Tranzacții" 
+                           FontSize="12" 
+                           HorizontalOptions="Center"
+                           TextColor="{DynamicResource SecondaryText}"/>
+                </VerticalStackLayout>
+
+                <!-- Goals -->
+                <VerticalStackLayout Grid.Column="2" Spacing="8">
+                    <Button x:Name="GoalsButton"
+                            Text="🎯" 
+                            FontSize="24"
+                            BackgroundColor="{DynamicResource CardBackground}"
+                            TextColor="{DynamicResource PrimaryColor}"
+                            CornerRadius="20"
+                            WidthRequest="70"
+                            HeightRequest="70"
+                            Clicked="OnViewGoals"
+                            Padding="0"/>
+                    <Label x:Name="GoalsLabel"
+                           Text="Obiective" 
+                           FontSize="12" 
+                           HorizontalOptions="Center"
+                           TextColor="{DynamicResource SecondaryText}"/>
+                </VerticalStackLayout>
+
+            </Grid>
+
+            <!-- RECENT TRANSACTIONS -->
+            <Frame BackgroundColor="{DynamicResource CardBackground}" 
+                   CornerRadius="30"
+                   Padding="0"
+                   Margin="0"
+                   HasShadow="True">
+
+                <VerticalStackLayout Spacing="0">
+
+                    <!-- Transactions Header -->
+                    <Grid ColumnDefinitions="*, Auto" 
+                          Padding="25,25,25,20">
+                        <VerticalStackLayout Grid.Column="0" Spacing="5">
+                            <Label x:Name="RecentTransactionsLabel"
+                                   Text="Tranzacții recente" 
+                                   FontSize="20" 
+                                   FontAttributes="Bold"
+                                   TextColor="{DynamicResource PrimaryText}"/>
+                            <Label x:Name="Last5TransactionsLabel"
+                                   Text="Ultimele 5 tranzacții" 
+                                   FontSize="13" 
+                                   TextColor="{DynamicResource SecondaryText}"/>
+                        </VerticalStackLayout>
+                        <Button x:Name="ViewAllButton"
+                                Grid.Column="1" 
+                                Text="Vezi toate" 
+                                BackgroundColor="Transparent"
+                                TextColor="{DynamicResource PrimaryColor}"
+                                FontAttributes="Bold"
+                                Clicked="OnViewAllTransactions"/>
+                    </Grid>
+
+                    <!-- Transactions List -->
+                    <CollectionView x:Name="RecentTransactionsView"
+                                    Margin="20,0,20,25"
+                                    BackgroundColor="Transparent">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Frame BackgroundColor="Transparent" 
+                                       Padding="15"
+                                       Margin="0,0,0,10"
+                                       HasShadow="False">
+                                    <Grid ColumnDefinitions="Auto, *, Auto"
+                                          ColumnSpacing="15">
+
+                                        <!-- Icon -->
+                                        <Frame Grid.Column="0" 
+                                               BackgroundColor="{DynamicResource BorderColor}" 
+                                               CornerRadius="12"
+                                               Padding="12"
+                                               WidthRequest="48"
+                                               HeightRequest="48">
+                                            <Label Text="{Binding Icon}" 
+                                                   FontSize="18"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center"/>
+                                        </Frame>
+
+                                        <!-- Details -->
+                                        <VerticalStackLayout Grid.Column="1" 
+                                                             Spacing="4">
+                                            <Label Text="{Binding Description}" 
+                                                   FontSize="16" 
+                                                   FontAttributes="Bold"
+                                                   TextColor="{DynamicResource PrimaryText}"/>
+                                            <Label Text="{Binding Category}" 
+                                                   FontSize="13" 
+                                                   TextColor="{DynamicResource SecondaryText}"/>
+                                        </VerticalStackLayout>
+
+                                        <!-- Amount & Time -->
+                                        <VerticalStackLayout Grid.Column="2" 
+                                                             Spacing="2"
+                                                             HorizontalOptions="End">
+                                            <!-- MODIFICAT: Schimbă culoarea dinamic -->
+                                            <Label Text="{Binding FormattedAmount}" 
+                                                   FontSize="16"
+                                                   FontAttributes="Bold"
+                                                   TextColor="{Binding AmountColor}"/>
+                                            <Label Text="{Binding TimeDisplay}" 
+                                                   FontSize="12" 
+                                                   TextColor="{DynamicResource SecondaryText}"/>
+                                        </VerticalStackLayout>
+
+                                    </Grid>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

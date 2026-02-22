@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <x:String x:Key="Str_Ok">OK</x:String>
+    <x:String x:Key="Str_Error">Eroare</x:String>
+    <x:String x:Key="Str_Result">Rezultat</x:String>
+    <x:String x:Key="Str_Success">Succes</x:String>
+
+    <x:String x:Key="Priority_Low">Scăzută</x:String>
+    <x:String x:Key="Priority_Medium">Medie</x:String>
+    <x:String x:Key="Priority_High">Ridicată</x:String>
+
+    <x:String x:Key="Lab_Validation_Message">Completează mesajul, vârsta și prioritatea înainte de trimitere.</x:String>
+
+    <x:String x:Key="SecondActivity_Browser_Error">Nu s-a putut deschide browser-ul!</x:String>
+    <x:String x:Key="SecondActivity_Maps_Error">Nu s-a putut deschide aplicația de hărți!</x:String>
+    <x:String x:Key="SecondActivity_Share_Error">Nu s-a putut partaja textul!</x:String>
+    <x:String x:Key="SecondActivity_Return_Confirm">Datele au fost procesate cu succes!\n\nÎnapoi la MainActivity...</x:String>
+    <x:String x:Key="SecondActivity_Return_Error">Eroare la procesarea rezultatului!</x:String>
+    <x:String x:Key="SecondActivity_Share_Title">Partajează date din laborator</x:String>
+
+    <x:String x:Key="ProgressTracker_Title">Progress Tracker</x:String>
+    <x:String x:Key="ProgressTracker_Reset">Reset</x:String>
+    <x:String x:Key="ProgressTracker_Settings">Setări</x:String>
+    <x:String x:Key="ProgressTracker_Mode">Mod:</x:String>
+    <x:String x:Key="ProgressTracker_Mode_Indeterminate">Indeterminate</x:String>
+    <x:String x:Key="ProgressTracker_Mode_Determinate">Determinate</x:String>
+    <x:String x:Key="ProgressTracker_PickDate">Selectează Data Țintă</x:String>
+    <x:String x:Key="ProgressTracker_Date_Today">Data: azi</x:String>
+    <x:String x:Key="ProgressTracker_Loading">Se încarcă…</x:String>
+    <x:String x:Key="ProgressTracker_DaysRemaining">Zile rămase:</x:String>
+
+</ResourceDictionary>

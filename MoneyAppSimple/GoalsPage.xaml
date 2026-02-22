@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:sys="clr-namespace:System;assembly=System.Runtime"
+             x:Class="MoneyAppSimple.GoalsPage"
+             Title="Obiective"
+             BackgroundColor="{DynamicResource BackgroundColor}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="20" BackgroundColor="{DynamicResource BackgroundColor}">
+
+            <!-- Header -->
+            <Frame BackgroundColor="{DynamicResource PrimaryColor}" 
+                   CornerRadius="25"
+                   Padding="25"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="🎯 Obiective financiare" 
+                           TextColor="{DynamicResource HeaderText}" 
+                           FontSize="28" 
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Stabilește-ți obiective și urmărește progresul" 
+                           TextColor="{DynamicResource HeaderText}" 
+                           FontSize="16"
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Active Goals -->
+            <Frame CornerRadius="25" 
+                   Padding="25" 
+                   HasShadow="True"
+                   BackgroundColor="{DynamicResource CardBackground}">
+                <VerticalStackLayout Spacing="20">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Text="📊 Obiective active" 
+                               FontSize="22" 
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryText}"/>
+                        <Label Grid.Column="1"
+                               x:Name="ActiveGoalsCount"
+                               Text="3 obiective"
+                               FontSize="14"
+                               TextColor="{DynamicResource SecondaryText}"/>
+                    </Grid>
+
+                    <VerticalStackLayout x:Name="ActiveGoalsList" Spacing="15">
+                        <!-- Obiectivele vor fi adăugate din cod -->
+                    </VerticalStackLayout>
+
+                    <Label x:Name="NoGoalsLabel"
+                           Text="Nu ai obiective active. Adaugă unul nou!" 
+                           FontSize="14" 
+                           TextColor="{DynamicResource SecondaryText}"
+                           HorizontalOptions="Center"
+                           IsVisible="False"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Completed Goals -->
+            <Frame CornerRadius="25" 
+                   Padding="25" 
+                   HasShadow="True"
+                   BackgroundColor="{DynamicResource CardBackground}">
+                <VerticalStackLayout Spacing="20">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <Label Text="✅ Obiective completate" 
+                               FontSize="22" 
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource PrimaryText}"/>
+                        <Label Grid.Column="1"
+                               x:Name="CompletedGoalsCount"
+                               Text="1 obiectiv"
+                               FontSize="14"
+                               TextColor="{DynamicResource SecondaryText}"/>
+                    </Grid>
+
+                    <VerticalStackLayout x:Name="CompletedGoalsList" Spacing="15">
+                        <!-- Obiectivele completate vor fi adăugate din cod -->
+                    </VerticalStackLayout>
+
+                    <Label x:Name="NoCompletedGoalsLabel"
+                           Text="Niciun obiectiv completat încă" 
+                           FontSize="14" 
+                           TextColor="{DynamicResource SecondaryText}"
+                           HorizontalOptions="Center"
+                           IsVisible="False"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Add Goal Button -->
+            <Button Text="➕ Adaugă obiectiv nou" 
+                    BackgroundColor="{DynamicResource PrimaryColor}"
+                    TextColor="White"
+                    CornerRadius="15"
+                    HeightRequest="55"
+                    FontSize="17"
+                    FontAttributes="Bold"
+                    Clicked="OnAddGoalClicked"/>
+
+            <!-- Inline deadline picker (shown only when adding a new goal) -->
+            <Label x:Name="GoalDeadlinePickerLabel"
+                   Text="📅 Selectează data țintă pentru obiectiv"
+                   FontSize="14"
+                   TextColor="{DynamicResource SecondaryText}"
+                   IsVisible="False" />
+
+            <DatePicker x:Name="GoalDeadlinePicker"
+                        IsVisible="False"
+                        MinimumDate="{x:Static sys:DateTime.Today}"
+                        DateSelected="OnGoalDeadlineDateSelected" />
+
+            <!-- Tips -->
+            <Frame CornerRadius="25" 
+                   Padding="25" 
+                   HasShadow="True"
+                   BackgroundColor="{DynamicResource CardBackground}">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="💡 Sfaturi pentru obiective" 
+                           FontSize="22" 
+                           FontAttributes="Bold"
+                           TextColor="{DynamicResource PrimaryText}"/>
+
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="• Fii realist cu sumele" 
+                               FontSize="14"
+                               TextColor="{DynamicResource SecondaryText}"/>
+                        <Label Text="• Setează termene clare" 
+                               FontSize="14"
+                               TextColor="{DynamicResource SecondaryText}"/>
+                        <Label Text="• Împarte obiective mari în etape mici" 
+                               FontSize="14"
+                               TextColor="{DynamicResource SecondaryText}"/>
+                        <Label Text="• Revizuiește progresul lunar" 
+                               FontSize="14"
+                               TextColor="{DynamicResource SecondaryText}"/>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
